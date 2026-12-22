@@ -5,7 +5,7 @@ import { CountList } from "./countBy.js";
 
 async function handleData() {
   const data = await fetchData<TransacaoAPI[]>(
-    "https://api.origamid.dev/json/transacoes.json"
+    "https://api.origamid.dev/json/transacoes.json",
   );
   if (!data) return;
   const transacoes = data.map(normalizarTransacao);
@@ -13,7 +13,7 @@ async function handleData() {
   preencherEstatisticas(transacoes);
 }
 
-function preencherLista(lista: CountList, containerId : string): void {
+function preencherLista(lista: CountList, containerId: string): void {
   const containerElement = document.getElementById(containerId);
   if (containerElement) {
     Object.keys(lista).forEach((key) => {
@@ -35,6 +35,11 @@ function preencherEstatisticas(transacoes: Transacao[]): void {
       currency: "BRL",
     });
   }
+
+  const diaElement = document.querySelector<HTMLElement>("#dia span");
+  if (diaElement) {
+    diaElement.innerText = data.melhorDia[0];
+  }
 }
 
 function preencherTabela(transacoes: Transacao[]): void {
@@ -51,7 +56,6 @@ function preencherTabela(transacoes: Transacao[]): void {
       </tr>
     `;
   });
-
 }
 
 handleData();
